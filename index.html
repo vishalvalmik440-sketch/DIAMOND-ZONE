@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIAMOND ZONE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#100d20;
+ color:white;
+}
+header{
+ background:#21163c;
+ padding:22px;
+ text-align:center;
+ color:#ffd76a;
+ font-size:25px;
+ font-weight:bold;
+}
+.balance{
+ margin:20px;
+ padding:25px;
+ background:linear-gradient(135deg,#493078,#a47724);
+ border-radius:18px;
+ text-align:center;
+}
+.balance h2{margin:5px;font-size:32px}
+.container{padding:20px}
+.card{
+ background:#211b35;
+ padding:20px;
+ margin-bottom:15px;
+ border-radius:15px;
+}
+button{
+ background:#edbd51;
+ color:#21152e;
+ border:0;
+ padding:13px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:16px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+<header>💎 DIAMOND ZONE</header>
+
+<div class="balance">
+<p>YOUR COINS</p>
+<h2 id="coins">0 🪙</h2>
+</div>
+
+<div class="container">
+<div class="card">
+<h3>🎁 Daily Reward</h3>
+<p>Earn coins and enjoy rewards.</p>
+<button onclick="dailyReward()">Claim Reward</button>
+</div>
+
+<div class="card">
+<h3>🪙 Tap & Earn</h3>
+<p>Tap 20 times to earn 100 coins.</p>
+<button onclick="tapEarn()">TAP HERE</button>
+<p id="tapCount">Taps: 0/20</p>
+</div>
+
+<div class="card">
+<h3>🎮 Redeem Zone</h3>
+<p>Redeem your available coins for rewards.</p>
+<button onclick="alert('Redeem system coming soon!')">Redeem</button>
+</div>
+</div>
+
+<footer>© 2026 DIAMOND ZONE</footer>
+
+<script>
+let coins=0;
+let taps=0;
+let rewarded=false;
+
+function updateCoins(){
+ document.getElementById("coins").innerText=coins+" 🪙";
+}
+
+function dailyReward(){
+ alert("Daily reward system will be connected to Firebase.");
+}
+
+function tapEarn(){
+ if(rewarded){
+  alert("Reward already claimed!");
+  return;
+ }
+ taps++;
+ document.getElementById("tapCount").innerText="Taps: "+taps+"/20";
+ if(taps>=20){
+  coins+=100;
+  rewarded=true;
+  updateCoins();
+  alert("100 coins earned!");
+ }
+}
+</script>
+</body>
+</html>
